@@ -4,6 +4,12 @@
 
 ### Fixed
 
+- Process capability mixed two periods. Cp/Cpk used the baseline within-subgroup
+  sigma behind the X-bar/R limits, but the mean and the overall spread for Cpk, Pp and
+  Ppk came from the whole history, including the monitored period. Capability is now
+  computed on the baseline period only. PRD-A: Cpk 1.103 (was 1.096), Ppk 0.935 (was
+  0.915). The governance PDF and deck still show the earlier values until they are
+  rebuilt.
 - `select_threshold` silently ignored the recall floor and the 40% review-capacity cap
   when no threshold met both: it fell back to the unconstrained minimum-cost threshold,
   which could alert on 80% of cases with nothing in the outputs to say so. It now keeps

@@ -47,6 +47,8 @@ reviewed before operational use.
 
 ## Capability
 
+- Capability is computed on the baseline period that the control limits come from;
+  the monitored period is judged by the charts, not folded into Cp/Cpk/Pp/Ppk.
 - Cp and Cpk use within-subgroup sigma estimated from `R-bar / d2`.
 - Pp and Ppk use the overall sample standard deviation.
 - Cpk/Ppk include centering; Cp/Pp measure potential spread only.
