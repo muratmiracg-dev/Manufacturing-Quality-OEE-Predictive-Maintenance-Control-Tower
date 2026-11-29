@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from manufacturing_ct.api import ModelService
 from manufacturing_ct.config import PipelineConfig
@@ -47,6 +48,16 @@ def test_small_end_to_end_pipeline(tmp_path: Path, monkeypatch) -> None:
         (artifact_dir / "results/pipeline_metrics.json").read_text(encoding="utf-8")
     )
     assert persisted["executive_kpis"]["oee"] == metrics["executive_kpis"]["oee"]
+
+    # Capability describes the baseline period that the X-bar/R limits and sigma_within
+    # come from, not the monitored period.
+    quality = pd.read_csv(tmp_path / "data/generated/quality_measurements.csv")
+    baseline_quality = quality[pd.to_datetime(quality["timestamp"]) < config.validation_start]
+    capability = pd.read_csv(artifact_dir / "results/process_capability.csv")
+    for row in capability.itertuples():
+        values = baseline_quality.loc[baseline_quality["product_id"] == row.product_id]
+        assert row.mean == pytest.approx(values["ctq_dimension_mm"].mean())
+        assert row.sigma_overall == pytest.approx(values["ctq_dimension_mm"].std(ddof=1))
 
     service = ModelService(artifact_dir / "model/champion_bundle.joblib")
     production = pd.read_csv(tmp_path / "data/generated/production_shifts.csv")

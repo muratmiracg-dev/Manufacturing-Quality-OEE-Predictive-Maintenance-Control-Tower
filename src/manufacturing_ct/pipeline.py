@@ -80,8 +80,12 @@ def _spc_analysis(
         )
         chart["product_id"] = product["product_id"]
         xbar_outputs.append(chart)
+        # Capability is a property of the stable process the control limits describe, so
+        # it uses the same baseline period as sigma_within. Mixing the baseline sigma with
+        # the mean and overall spread of the monitored (possibly drifting) period produced
+        # a Cpk and Ppk that described neither period.
         capability = process_capability(
-            subset["ctq_dimension_mm"],
+            subset.loc[baseline_mask, "ctq_dimension_mm"],
             product["ctq_lsl_mm"],
             product["ctq_usl_mm"],
             chart_metadata["sigma_within"],
