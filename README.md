@@ -47,9 +47,10 @@ monitoring finding rather than hidden.
 
 CI reruns the pipeline on every pull request and fails if the regenerated CSV/JSON
 evidence drifts from the committed files. The Excel workbook, executive deck and PDF
-report under `deliverables/` are static snapshots built outside the pipeline; they still
-quote the pre-refresh model metrics (OOT PR-AUC 0.3887) until their next rebuild, and the
-`artifacts/` and `docs/governance/` outputs are authoritative.
+report under `deliverables/` are static snapshots built outside the pipeline;
+`tests/test_deliverable_consistency.py` fails when their headline figures (capability,
+OOT metrics, threshold, P1 count) drift from the committed evidence. The `artifacts/` and
+`docs/governance/` outputs remain authoritative.
 
 ## Architecture
 
