@@ -36,9 +36,9 @@ sınırını aşması gizlenmemiş, izleme bulgusu olarak raporlanmıştır.
 
 CI her pull request'te pipeline'ı yeniden çalıştırır; yeniden üretilen CSV/JSON çıktıları
 kayıtlı dosyalardan saparsa başarısız olur. `deliverables/` altındaki Excel, sunum ve PDF
-pipeline dışında üretilmiş statik kopyalardır ve bir sonraki yeniden üretime kadar eski model
-metriklerini (OOT PR-AUC 0,3887) gösterir; esas kaynak `artifacts/` ve `docs/governance/`
-çıktılarıdır.
+pipeline dışında üretilmiş statik kopyalardır; `tests/test_deliverable_consistency.py`
+başlık rakamları (yeterlilik, OOT metrikleri, eşik, P1 sayısı) kayıtlı çıktılardan saparsa
+başarısız olur. Esas kaynak `artifacts/` ve `docs/governance/` çıktılarıdır.
 
 ## Kapsam
 

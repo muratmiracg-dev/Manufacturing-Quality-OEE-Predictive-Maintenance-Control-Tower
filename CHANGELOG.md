@@ -8,8 +8,7 @@
   sigma behind the X-bar/R limits, but the mean and the overall spread for Cpk, Pp and
   Ppk came from the whole history, including the monitored period. Capability is now
   computed on the baseline period only. PRD-A: Cpk 1.103 (was 1.096), Ppk 0.935 (was
-  0.915). The governance PDF and deck still show the earlier values until they are
-  rebuilt.
+  0.915).
 - `select_threshold` silently ignored the recall floor and the 40% review-capacity cap
   when no threshold met both: it fell back to the unconstrained minimum-cost threshold,
   which could alert on 80% of cases with nothing in the outputs to say so. It now keeps
@@ -27,6 +26,12 @@
 - CI now reruns the pipeline and compares the regenerated CSV/JSON evidence with the
   committed files (`scripts/compare_artifacts.py`), and a test fails if the committed
   model bundle was pickled with another scikit-learn version.
+- The governance PDF, Excel workbook and executive deck quoted the pre-refresh evidence
+  (OOT PR-AUC 0.3887, threshold 0.1478, alarm rate 43.11%, five P1 recommendations,
+  PRD-A Ppk 0.915). The PDF is rebuilt with its builder; the workbook's data cells and
+  cached formula results and the deck's figures and chart images are refreshed in place
+  (their artifact-tool builders are not part of CI). `tests/test_deliverable_consistency.py`
+  now fails when these files drift from `artifacts/results`.
 - CI lint uses the pinned Ruff 0.16.4 instead of 0.12.8.
 - Known follow-up: the static Excel/PowerPoint/PDF deliverables still quote the
   pre-refresh model metrics and are refreshed with their next rebuild.
